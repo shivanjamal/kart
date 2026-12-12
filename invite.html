@@ -117,7 +117,9 @@ const EV={wedding:{two:1,lead:'ئەم هەڤسەرگیریێ دکەین',occ:'ب
 function decode(){
   const h=location.hash.replace(/^#/,'');const p=new URLSearchParams(h);
   let d={};
-  try{const b=p.get('d').replace(/-/g,'+').replace(/_/g,'/');const bin=atob(b);const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));d=JSON.parse(new TextDecoder().decode(bytes));}catch(e){}
+  const rid=p.get('id');
+  if(rid&&/^[a-z0-9]{6,20}$/.test(rid)){try{const x=new XMLHttpRequest();x.open('GET','https://firestore.googleapis.com/v1/projects/kart-invites/databases/(default)/documents/invites/'+rid+'?key=AIzaSyDusmUIMAYkKyFYokE4yao2uGAJQuIelCQ',false);x.send();if(x.status===200)d=JSON.parse(JSON.parse(x.responseText).fields.d.stringValue);}catch(e){}}
+  else try{const b=p.get('d').replace(/-/g,'+').replace(/_/g,'/');const bin=atob(b);const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));d=JSON.parse(new TextDecoder().decode(bytes));}catch(e){}
   d.__guest=p.get('g')||'';return d;
 }
 const DEMO={groom:'شڤان',bride:'هیڤی',initials:'ش & ه',day:'10',month:'8',year:'2027',hour:'19',minute:'00',venue:'هۆلا ڤیان',city:'دهۆک',
@@ -157,6 +159,8 @@ pages.push({d:6500,h:()=>
 if(String(inv.story||'').trim())pages.push({d:7500,h:()=>A(0,'<div style="font:60px Georgia;color:var(--rose);opacity:.5">“</div>')+A(400,'<div class="h">چیرۆکا مە</div>')+A(900,`<div style="font-size:20px;line-height:2;padding:0 14px">${esc(inv.story)}</div>`)});
 if((inv.timeline||[]).length)pages.push({d:7000,h:()=>A(0,'<div class="flor">❀ ❁ ✿ ❁ ❀</div>')+A(500,'<div class="h">بەرنامە</div>')+
   inv.timeline.map((x,i)=>A(900+i*350,`<div class="it">${esc(x.title)}<b>${esc(x.time)}</b></div>${i<inv.timeline.length-1?'<div class="rule">◆</div>':''}`)).join('')});
+const _g=(Array.isArray(inv.gallery)?inv.gallery:[]).filter(u=>/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u)).slice(0,4);
+if(_g.length)pages.push({d:7500,h:()=>A(0,'<div class="h">وێنە</div>')+A(500,`<div style="display:grid;grid-template-columns:${_g.length===1?'1fr':'1fr 1fr'};gap:10px;width:100%;padding:0 22px;margin-top:16px">${_g.map(u=>`<div style="aspect-ratio:${_g.length===1?'3/4':'1/1'};border-radius:14px;background:#ddd url(${u}) center/cover;box-shadow:0 6px 18px rgba(0,0,0,.18)"></div>`).join('')}</div>`)});
 pages.push({d:9500,h:()=>A(0,'<div class="h">وردەکاری</div>')+
   A(600,`<div style="margin-top:14px"><div class="hd">جهێ ئاهەنگێ</div><div class="rule">◆</div><div class="it" style="font-size:18px">${esc(inv.venue)}</div><div class="cap">${esc(inv.city)}</div><a class="btn" target="_blank" href="${mapsUrl}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-inline-end:6px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>ڤەکرنا نەخشەیێ</a></div>`)+
   A(1200,`<div style="margin-top:20px"><div class="hd">جلوبەرگ</div><div class="rule">◆</div><div class="hearts"><span style="color:var(--ink)">♥</span><span style="color:var(--rose)">♥</span><span style="color:var(--soft)">♥</span></div><div class="cap" style="padding:0 20px">${esc(inv.dressCode)}</div></div>`)+
