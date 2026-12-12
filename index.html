@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kart — دەعوەتنامەیێن هەڤسەرگیریێ یێن دیجیتاڵ</title>
+<meta name="description" content="دەعوەتنامەیا هەڤسەرگیریێ یا دیجیتاڵ ب کوردی: زەرف، مۆر، بەرنامە، نەخشە، و ڕاگەهاندنا ئامادەبوونێ ب واتساپ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#531C27;--wineD:#2E0D14;--paper:#F6EFE3;--ink:#5A1A2A;--rose:#A04458;--gold:#C9A24A;--goldS:#E4CB8B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Naskh Arabic',serif;line-height:1.9}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:50;background:rgba(246,239,227,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(160,68,88,.15)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:400 30px 'Great Vibes',cursive;color:var(--wine);text-decoration:none}
+nav a.l{margin-inline-start:20px;text-decoration:none;font-size:15px;opacity:.8}
+.btn{display:inline-block;padding:12px 28px;border-radius:30px;background:var(--wine);color:#fff;text-decoration:none;font-weight:700;border:0;font:700 16px 'Noto Naskh Arabic',serif;cursor:pointer}
+.btn.o{background:transparent;color:var(--wine);border:1.5px solid var(--wine)}
+.btn.g{background:linear-gradient(135deg,#E7C768,#B8923A);color:#2a1a04}
+.hero{background:radial-gradient(900px 500px at 70% 10%,#7A2A39 0%,var(--wine) 55%,var(--wineD) 100%);color:#F6E9D2;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:50px;padding-bottom:60px}
+.hero h1{font:700 clamp(34px,6vw,58px)/1.5 'Aref Ruqaa',serif;margin:0 0 10px}
+.hero p{font-size:19px;opacity:.88;max-width:520px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero .btn.o{color:#F6E9D2;border-color:rgba(246,233,210,.6)}
+.phone{width:290px;height:590px;margin:auto;border-radius:44px;background:#111;padding:10px;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 2px #333 inset;position:relative}
+.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:var(--wine)}
+.phone:before{content:"";position:absolute;top:18px;left:50%;width:84px;height:22px;margin-left:-42px;background:#000;border-radius:14px;z-index:3}
+.sparkle{position:absolute;color:var(--goldS);animation:tw 3s infinite}
+@keyframes tw{50%{opacity:.2;transform:scale(.7)}}
+section{padding:70px 0}
+h2{font:700 38px 'Aref Ruqaa',serif;text-align:center;margin:0 0 8px;color:var(--wine)}
+.sub{text-align:center;opacity:.7;margin:0 0 40px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border:1px solid rgba(160,68,88,.15);border-radius:22px;padding:24px;text-align:center;box-shadow:0 6px 22px rgba(83,28,39,.06)}
+.card b{display:block;font-size:20px;margin:6px 0}.card i{font-style:normal;font-size:36px}
+.card span{font-size:15px;opacity:.75;line-height:1.8}
+.themes{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.th{width:150px;border-radius:20px;overflow:hidden;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .2s;color:#fff;text-align:center}
+.th:hover{transform:translateY(-4px)}
+.th div{height:110px;display:flex;align-items:center;justify-content:center;font-size:40px}
+.th p{margin:0;padding:10px;background:#fff;color:#333;font-weight:700}
+.steps{counter-reset:s;display:grid;gap:14px;max-width:640px;margin:auto}
+.steps div{background:#fff;border-radius:18px;padding:16px 20px 16px 20px;display:flex;gap:16px;align-items:center;border:1px solid rgba(160,68,88,.15)}
+.steps div:before{counter-increment:s;content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;font:700 18px Georgia}
+footer{background:var(--wineD);color:#F6E9D2;text-align:center;padding:40px 20px}
+footer .logo{color:var(--goldS);font-size:40px}
+footer a{color:var(--goldS)}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero p{margin:auto}.hero .cta{justify-content:center}nav a.l{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#">Kart</a><div><a class="l" href="#features">تایبەتمەندی</a><a class="l" href="#themes">ستایل</a><a class="l" href="#order">داخوازکرن</a><a class="btn" style="padding:8px 20px;margin-inline-start:16px" href="#order">دەعوەتنامەیێ داخواز بکە</a></div></div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>دەعوەتنامەیا هەڤسەرگیریێ ب شێوەیەکێ ڤەگوهێز و جوان</h1>
+      <p>زەرفەکا ڤەبوو ب مۆرەکا زێڕین، ناڤێن هەڤژینان ب نڤیسینەکا هونەری، بەرنامە، نەخشە، و ڕاگەهاندنا ئامادەبوونێ ب واتساپ. هەمی ب کوردی و ب لینکەکێ ساکار.</p>
+      <div class="cta"><a class="btn g" href="invite.html" target="_blank">✦ نمونەیا شڤان و هیڤی ببینە</a><a class="btn o" href="#order">داخوازکرنا دەعوەتنامەیێ</a></div>
+    </div>
+    <div style="position:relative">
+      <span class="sparkle" style="top:-10px;right:10px;font-size:24px">✦</span><span class="sparkle" style="bottom:30px;left:0;font-size:18px;animation-delay:1s">✦</span>
+      <div class="phone"><iframe src="invite.html" title="نمونە"></iframe></div>
+    </div>
+  </div>
+</header>
+
+<section id="features"><div class="wrap">
+  <h2>چ تێدا یە؟</h2><p class="sub">هەر تشتەکێ دەعوەتنامەیەکا سەردەمی پێدڤی پێ یە</p>
+  <div class="grid">
+    <div class="card"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></i><b>زەرف و مۆرا زێڕین</b><span>دەما میوان پەنجەیێ ل سەر مۆرێ ددەت، چار پەرەیێن زەرفێ ڤەدبن.</span></div>
+    <div class="card"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></i><b>نڤیسینا هونەری</b><span>ناڤێن هەڤژینان ب فۆنتێن کوردی و لاتینی یێن جوان و ب جوڵە.</span></div>
+    <div class="card"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></i><b>نەخشە</b><span>دوگمەیەک دا میوان ڕاستەوخۆ بگەهیتە جهێ ئاهەنگێ.</span></div>
+    <div class="card"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></i><b>ژمێریارا ڕۆژان</b><span>لاپەڕا دوماهیێ نیشان ددەت چەند ڕۆژ ماینە.</span></div>
+    <div class="card"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></i><b>ڕۆژمێر</b><span>یەک کلیک و ئاهەنگ دچیتە ڕۆژمێرا میوانی ب بیرئینانەکێ.</span></div>
+    <div class="card"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></i><b>RSVP ب واتساپ</b><span>میوان ب دوگمەیەکێ ئامادەبوونا خۆ ڕادگەهینیت.</span></div>
+  </div>
+</div></section>
+
+<section id="themes" style="background:#fff"><div class="wrap">
+  <h2>پێنج ستایل</h2><p class="sub">ڕەنگێ خۆ هەلبژێرە و نمونەیێ ببینە</p>
+  <div class="themes">
+    <a class="th" target="_blank" href="invite.html#theme=burgundy"><div style="background:#531C27"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><p>شەرابی</p></a>
+    <a class="th" target="_blank" href="invite.html#theme=emerald"><div style="background:#14402F"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><p>سەوز</p></a>
+    <a class="th" target="_blank" href="invite.html#theme=navy"><div style="background:#17264A"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><p>شین و زێڕ</p></a>
+    <a class="th" target="_blank" href="invite.html#theme=blush"><div style="background:#9C5566"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><p>گوڵی</p></a>
+    <a class="th" target="_blank" href="invite.html#theme=kurdi"><div style="background:linear-gradient(90deg,#9B1C26 33%,#fff 33% 66%,#2F7D4E 66%)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/></svg></div><p>ڕەنگێن کوردی</p></a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>چاوا کار دکەت؟</h2><p class="sub">سێ پێنگاڤ</p>
+  <div class="steps">
+    <div>ب واتساپ پەیوەندیێ ب شڤان جمال ڤە بکە و زانیاریێن هەڤسەرگیریێ بدە.</div>
+    <div>شڤان جمال دەعوەتنامەیا تە ب ستایلێ تە دروست دکەت.</div>
+    <div>لینکەکێ تایبەت (و QR) وەردگریت و ب واتساپ، ڤایبەر یان ئینستاگرام بۆ میوانان دنێریت.</div>
+  </div>
+</div></section>
+
+<section id="order" style="background:#fff;border-top:1px solid rgba(160,68,88,.12);border-bottom:1px solid rgba(160,68,88,.12)"><div class="wrap" style="text-align:center">
+  <h2>دەعوەتنامەیا خۆ داخواز بکە</h2>
+  <p class="sub">هەمی دەعوەتنامە ب تەنێ ژلایێ <b>شڤان جمال</b> ڤە دهێنە دروستکرن</p>
+  <a class="btn g" style="font-size:19px;padding:16px 40px" target="_blank" href="https://wa.me/9647503643253?text=%D8%B3%D9%84%D8%A7%DA%A4%20%D8%B4%DA%A4%D8%A7%D9%86%D8%8C%20%D8%AF%DA%A4%DB%8E%D8%AA%20%D8%AF%DB%95%D8%B9%D9%88%DB%95%D8%AA%D9%86%D8%A7%D9%85%DB%95%DB%8C%DB%95%DA%A9%D8%A7%20%D9%87%DB%95%DA%A4%D8%B3%DB%95%D8%B1%DA%AF%DB%8C%D8%B1%DB%8C%DB%8E%20%D8%AF%D8%B1%D9%88%D8%B3%D8%AA%20%D8%A8%DA%A9%DB%95%D9%85">پەیوەندی ب شڤان جمال ڤە بکە</a>
+  <p style="opacity:.65;margin-top:18px;font-size:15px">ب واتساپ: 07503643253</p>
+</div></section>
+
+<footer>
+  <div class="logo">Kart</div>
+  <p style="opacity:.6;font-size:13px;margin-top:-8px">SHIVAN.DEV</p>
+</footer>
+
+
+</body>
+</html>
