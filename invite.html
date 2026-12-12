@@ -100,6 +100,9 @@ const THEMES={
  emerald:{wine:'#14402F',wineD:'#0C2A1F',wineL:'#1E5A43',wineE:'#2E7557',paper:'#F2EEE2',paper2:'#E8E2D0',ink:'#1F5A41',soft:'rgba(31,90,65,.62)',rose:'#3C7F61'},
  navy:{wine:'#17264A',wineD:'#0E1830',wineL:'#22386A',wineE:'#34508F',paper:'#F3EFE6',paper2:'#EAE4D6',ink:'#1E3366',soft:'rgba(30,51,102,.62)',rose:'#4A63A0'},
  noir:{wine:'#0B0B0D',wineD:'#050506',wineL:'#1A1A1D',wineE:'#2A2A2E',paper:'#17171B',paper2:'#0F0F12',ink:'#E4C98B',soft:'rgba(228,201,139,.68)',rose:'#C9A24A',gold:'#D4AF6A',goldS:'#F1DCA7',sealA:'#F4DE9A',sealB:'#CDA64B',sealC:'#8D6B1C',sealInk:'#4A3508'},
+ purple:{wine:'#4B2A63',wineD:'#2D1840',wineL:'#643A82',wineE:'#7C4FA0',paper:'#F4EEF8',paper2:'#EAE0F1',ink:'#5A2F78',soft:'rgba(90,47,120,.62)',rose:'#8E5CB0'},
+ brown:{wine:'#4A2E20',wineD:'#2E1A11',wineL:'#63402F',wineE:'#7D5440',paper:'#F5EEE4',paper2:'#EBE0D0',ink:'#5C3A28',soft:'rgba(92,58,40,.62)',rose:'#A0704F'},
+ sky:{wine:'#2F6E9E',wineD:'#1B4468',wineL:'#3F85BA',wineE:'#5AA0D2',paper:'#F0F6FA',paper2:'#E2EDF5',ink:'#245A86',soft:'rgba(36,90,134,.62)',rose:'#4C8DBE'},
  blush:{wine:'#9C5566',wineD:'#6E3744',wineL:'#B97485',wineE:'#CC8B9B',paper:'#FBF3EE',paper2:'#F3E6DF',ink:'#8A4658',soft:'rgba(138,70,88,.62)',rose:'#C0788A'},
  kurdi:{wine:'#9B1C26',wineD:'#6B1119',wineL:'#2F7D4E',wineE:'#F2B705',paper:'#FCF9F1',paper2:'#F4EEDC',ink:'#9B1C26',soft:'rgba(155,28,38,.62)',rose:'#2F7D4E',gold:'#F2B705',goldS:'#F7D45E',sealA:'#FBE28A',sealB:'#F2B705',sealC:'#B84',sealInk:'#6B4A00'}
 };
@@ -109,6 +112,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const isAr=s=>/[؀-ۿ]/.test(s||'');
 const sf=s=>isAr(s)?'ar':'lat';
 const pad=n=>String(n).padStart(2,'0');
+const EV={wedding:{two:1,lead:'ئەم هەڤسەرگیریێ دکەین',occ:'ب بۆنەیا ئاهەنگا هەڤسەرگیریا وان',after:'پشتی ماره‌برینێ شیڤ',cal:'ئاهەنگا هەڤسەرگیریا'},engagement:{two:1,lead:'ئەم خەتبە دکەین',occ:'ب بۆنەیا ئاهەنگا خەتبەیا وان',after:'پشتی خەتبەیێ شیڤ',cal:'ئاهەنگا خەتبەیا'},birthday:{two:0,lead:'ئاهەنگا ڕۆژا لەدایکبوونێ',occ:'ب بۆنەیا ڕۆژا لەدایکبوونا',after:'',cal:'ئاهەنگا ڕۆژا لەدایکبوونا'},graduation:{two:0,lead:'ئاهەنگا دەرچوونێ',occ:'ب بۆنەیا دەرچوونا',after:'',cal:'ئاهەنگا دەرچوونا'},baby:{two:0,lead:'ئاهەنگا هاتنا زارۆکەکێ نوی',occ:'ب بۆنەیا هاتنا زارۆکەکێ نوی',after:'',cal:'ئاهەنگا هاتنا زارۆکی'}};
 
 function decode(){
   const h=location.hash.replace(/^#/,'');const p=new URLSearchParams(h);
@@ -123,10 +127,12 @@ const DEMO={groom:'شڤان',bride:'هیڤی',initials:'ش & ه',day:'10',month:
 const _d=decode();
 const _th=new URLSearchParams(location.hash.replace(/^#/,'')).get('theme');
 const inv=Object.assign({},DEMO,_d,_th&&!_d.theme?{theme:_th}:{});
+const ev=EV[inv.type]||EV.wedding;
+const nm=ev.two?inv.groom+' & '+inv.bride:inv.groom;
 const T=THEMES[inv.theme]||THEMES.burgundy;
 Object.entries({wine:T.wine,wineD:T.wineD,wineL:T.wineL,wineE:T.wineE,paper:T.paper,paper2:T.paper2,ink:T.ink,soft:T.soft,rose:T.rose,gold:T.gold||'#C9A24A',goldS:T.goldS||'#E4CB8B',sealA:T.sealA||'#F4DE9A',sealB:T.sealB||'#CDA64B',sealC:T.sealC||'#8D6B1C',sealInk:T.sealInk||'#6A4B0E'})
  .forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));
-document.title='دەعوەتنامەیا '+inv.groom+' & '+inv.bride;
+document.title='دەعوەتنامەیا '+nm;
 document.getElementById('ini').textContent=inv.initials||'';
 
 const date=new Date(+inv.year,(+inv.month||1)-1,+inv.day,+inv.hour||0,+inv.minute||0);
@@ -139,15 +145,15 @@ const pages=[];
 pages.push({d:4200,h:()=>
   (inv.__guest?A(0,`<div id="guest">بەڕێز ${esc(inv.__guest)}</div>`):'')+
   A(100,'<div class="cap">ب ڕێز و خۆشەویستی</div>')+A(600,'<div class="huge">هەوە دەعوەت</div>')+A(1000,'<div class="huge">دکەین</div>')});
-pages.push({d:5200,h:()=>A(0,'<div class="cap">ئەم هەڤسەرگیریێ دکەین</div>')+
-  A(600,`<div class="names"><span class="a ${sf(inv.groom)}">${esc(inv.groom)}</span><span class="amp">&amp;</span><span class="b ${sf(inv.bride)}">${esc(inv.bride)}</span></div>`,'w')});
+pages.push({d:5200,h:()=>A(0,'<div class="cap">'+ev.lead+'</div>')+
+  (!ev.two?A(600,`<div class="huge ${sf(inv.groom)}" style="font-size:clamp(50px,18vw,80px)">${esc(inv.groom)}</div>`):A(600,`<div class="names"><span class="a ${sf(inv.groom)}">${esc(inv.groom)}</span><span class="amp">&amp;</span><span class="b ${sf(inv.bride)}">${esc(inv.bride)}</span></div>`,'w'))});
 pages.push({d:6500,h:()=>
   A(0,`<div class="arch"><div style="${inv.photo?`background-image:url(${esc(inv.photo)})`:''}">${inv.photo?'':`<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`}</div></div>`)+
-  A(700,'<div class="cap" style="margin-top:24px;font-size:12px">ب بۆنەیا ئاهەنگا هەڤسەرگیریا وان</div>')+
+  A(700,'<div class="cap" style="margin-top:24px;font-size:12px">'+ev.occ+'</div>')+
   A(1100,`<div style="margin-top:12px"><div class="cap" style="color:var(--ink);font-size:18px">${MONTHS[(+inv.month||1)-1]}</div>
    <div class="dt"><span class="cap" style="color:var(--ink)">${WEEK[date.getDay()]}</span><i></i><b>${esc(inv.day)}</b><i></i><span class="cap" style="color:var(--ink)">کات ${pad(+inv.hour||0)}:${pad(+inv.minute||0)}</span></div>
    <div class="cap" style="color:var(--ink);font-family:Georgia">${esc(inv.year)}</div></div>`)+
-  A(1600,'<div class="cap" style="margin-top:20px;font-size:12px">پشتی ماره‌برینێ شیڤ</div>')});
+  (ev.after?A(1600,'<div class="cap" style="margin-top:20px;font-size:12px">'+ev.after+'</div>'):'')});
 if(String(inv.story||'').trim())pages.push({d:7500,h:()=>A(0,'<div style="font:60px Georgia;color:var(--rose);opacity:.5">“</div>')+A(400,'<div class="h">چیرۆکا مە</div>')+A(900,`<div style="font-size:20px;line-height:2;padding:0 14px">${esc(inv.story)}</div>`)});
 if((inv.timeline||[]).length)pages.push({d:7000,h:()=>A(0,'<div class="flor">❀ ❁ ✿ ❁ ❀</div>')+A(500,'<div class="h">بەرنامە</div>')+
   inv.timeline.map((x,i)=>A(900+i*350,`<div class="it">${esc(x.title)}<b>${esc(x.time)}</b></div>${i<inv.timeline.length-1?'<div class="rule">◆</div>':''}`)).join('')});
@@ -160,14 +166,14 @@ pages.push({d:6500,h:()=>`<span class="sprig" style="top:6px;left:6px;transform:
   A(400,'<div class="huge" style="line-height:1.4">ئامادەبوونا خۆ<br>ڕاگەهینە</div>')+
   A(1000,`<div style="margin-top:26px"><div class="cap" style="font-size:18px">هەتا ${esc(inv.rsvpBy)}</div><div class="cap" style="color:var(--ink);font-family:Georgia;margin-top:6px">${esc(inv.rsvpContact)}</div></div>`)+
   A(1600,'<div class="cap" style="margin-top:24px;font-size:12px">تکایە ناڤێن هەمی ئامادەبوویان د بەرسڤێدا بنڤیسە</div>')+
-  (wa.length>=8?A(2000,`<a class="btn f" target="_blank" style="margin-top:20px" href="https://wa.me/${wa}?text=${encodeURIComponent('سلاڤ، ئەز دێ ل ئاهەنگا '+inv.groom+' & '+inv.bride+' ئامادە بم')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-inline-end:6px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>ڕاگەهاندنا ئامادەبوونێ ب واتساپ</a>`):'')});
+  (wa.length>=8?A(2000,`<a class="btn f" target="_blank" style="margin-top:20px" href="https://wa.me/${wa}?text=${encodeURIComponent('سلاڤ، ئەز دێ ل ئاهەنگا '+nm+' ئامادە بم')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-inline-end:6px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>ڕاگەهاندنا ئامادەبوونێ ب واتساپ</a>`):'')});
 pages.push({d:null,wine:true,h:()=>{
   const W=520,H=innerHeight,cx=Math.min(innerWidth,520)/2,cy=H/2,rx=Math.min(innerWidth,520)*.38,ry=H*.3,N=54;let s='<div id="wreath">';
   for(let i=0;i<N;i++){const f=i/N,th=f*Math.PI*2+Math.PI/2,x=cx+Math.cos(th)*rx,y=cy+Math.sin(th)*ry,d=f<=.5?f*2:(1-f)*2,k=i%3;
     s+=`<span style="left:${x-12}px;top:${y-12}px;font-size:${k===0?24:18}px;color:${k===0?'#F6E7CF':'var(--gold)'};transform:rotate(${th*180/Math.PI+90}deg);animation-delay:${300+d*2200}ms">${k===0?'❀':k===1?'❧':'✿'}</span>`;}
   s+='</div>';
   const days=Math.ceil((date-Date.now())/864e5);
-  return s+`<div style="position:relative;z-index:2;color:#F3E3E6">`+A(1500,`<div class="${sf(inv.groom)}" style="font-size:44px;line-height:1.3">${esc(inv.groom)}</div><div style="font:40px Georgia;opacity:.4;margin:-4px 0">&amp;</div><div class="${sf(inv.bride)}" style="font-size:44px;line-height:1.3">${esc(inv.bride)}</div>`)+
+  return s+`<div style="position:relative;z-index:2;color:#F3E3E6">`+A(1500,`<div class="${sf(inv.groom)}" style="font-size:44px;line-height:1.3">${esc(inv.groom)}</div>${ev.two?`<div style="font:40px Georgia;opacity:.4;margin:-4px 0">&amp;</div><div class="${sf(inv.bride)}" style="font-size:44px;line-height:1.3">${esc(inv.bride)}</div>`:''}`)+
    (days>0?A(2400,`<div style="margin-top:22px;color:var(--goldS);font-size:15px">✦ ${days} ڕۆژ ماینە ✦</div>`):'')+`</div>`;}});
 
 const paper=document.getElementById('paper'),stage=document.getElementById('stage'),dotsEl=document.getElementById('dots');
@@ -193,7 +199,7 @@ function ics(){
   const f=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`;
   const end=new Date(date.getTime()+4*36e5),e=t=>String(t||'').replace(/[,;\\]/g,' ');
   const txt=['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','UID:'+Date.now()+'@kart','DTSTAMP:'+f(new Date()),'DTSTART:'+f(date),'DTEND:'+f(end),
-   'SUMMARY:'+e('ئاهەنگا هەڤسەرگیریا '+inv.groom+' & '+inv.bride),'LOCATION:'+e(inv.venue+' '+inv.city),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Wedding','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+   'SUMMARY:'+e(ev.cal+' '+nm),'LOCATION:'+e(inv.venue+' '+inv.city),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Wedding','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='wedding.ics';a.click();
 }
 document.getElementById('zr').onclick=()=>started&&show(cur+1);
